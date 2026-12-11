@@ -1,8 +1,12 @@
-// Replace these values with your Firebase Web App config.
-// Firebase Console → Project settings → General → Your apps → Web app.
+// Firebase Web App configuration for the KAFI MAIL project.
+// These values identify the Firebase project; access is protected by Auth and Security Rules.
 export const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  appId: "YOUR_FIREBASE_APP_ID"
+  apiKey: "AIzaSyC3iWofvNgvYBjJNIkHgJPKPQa6vVxX9hQ",
+  authDomain: "kafi-mail.firebaseapp.com",
+  databaseURL: "https://kafi-mail-default-rtdb.firebaseio.com",
+  projectId: "kafi-mail",
+  storageBucket: "kafi-mail.firebasestorage.app",
+  messagingSenderId: "1010662466956",
+  appId: "1:1010662466956:web:0818ba4bbe35c198fb62a9",
+  measurementId: "G-SE93MXLVWS"
 };
