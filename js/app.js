@@ -74,7 +74,7 @@
     event.preventDefault();const m=formMessage();if(!state.endpoint){$('#sendFeedback').textContent='Configure your Worker endpoint in Settings first.';toast('Sending endpoint is not configured');return}
     const button=$('.send-button');button.disabled=true;button.textContent='Sending…';$('#sendFeedback').textContent='';
     try{
-      const response=await fetch(state.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({from:m.from,to:m.to,subject:m.subject,text:m.body})});
+      const response=await fetch(state.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({from:m.from,to:m.to,subject:m.subject,body:m.body})});
       const result=await response.json().catch(()=>({}));
       if(!response.ok||result.success===false)throw new Error(result.message||result.error||'The delivery service rejected the request');
       state.sent.push(m);state.drafts=state.drafts.filter(d=>d.id!==m.id);persist();closeCompose();setView('sent');toast('Email accepted by the delivery service');
