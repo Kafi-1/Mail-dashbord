@@ -95,7 +95,7 @@
     $('#apiEndpoint').value=state.endpoint;$('#endpointFeedback').textContent=state.endpoint?'Endpoint saved in this browser.':'No endpoint configured.';
     $$('.nav-item[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
     ['#composeButton','#newMessageTop'].forEach(s=>$(s).addEventListener('click',()=>openCompose()));
-    $('#emptyCompose').addEventListener('click',openCompose);$('#addDomainButton').addEventListener('click',addDomain);$('#addSenderButton').addEventListener('click',()=>{if(!state.domains.length){toast('Add a domain first');return}addAddress(0)});
+    $('#addDomainButton').addEventListener('click',addDomain);$('#addSenderButton').addEventListener('click',()=>{if(!state.domains.length){toast('Add a domain first');return}addAddress(0)});
     $$('[data-close-compose]').forEach(b=>b.addEventListener('click',closeCompose));$$('[data-close-detail]').forEach(b=>b.addEventListener('click',closeDetail));
     $('#composeModal').addEventListener('click',e=>{if(e.target===$('#composeModal'))closeCompose()});$('#detailModal').addEventListener('click',e=>{if(e.target===$('#detailModal'))closeDetail()});
     $('#composeForm').addEventListener('submit',submitMessage);$('#saveDraft').addEventListener('click',saveDraft);$('#saveEndpoint').addEventListener('click',saveEndpoint);$('#testEndpoint').addEventListener('click',testEndpoint);$('#clearLocalData').addEventListener('click',clearData);
