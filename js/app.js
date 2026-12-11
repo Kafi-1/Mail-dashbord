@@ -14,7 +14,7 @@
     toastTimer:null
   };
   function read(key, fallback){try{const v=JSON.parse(localStorage.getItem(key));return v ?? structuredClone(fallback)}catch{return structuredClone(fallback)}}
-  function persist(){localStorage.setItem(KEY.domains,JSON.stringify(state.domains));localStorage.setItem(KEY.drafts,JSON.stringify(state.drafts));localStorage.setItem(KEY.sent,JSON.stringify(state.sent))}
+  function persist(){localStorage.setItem(KEY.domains,JSON.stringify(state.domains));localStorage.setItem(KEY.drafts,JSON.stringify(state.drafts));localStorage.setItem(KEY.sent,JSON.stringify(state.sent));window.dispatchEvent(new CustomEvent('kafi:workspace-change'))}
   function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
   function senders(){return state.domains.flatMap(d=>d.addresses)}
   function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(state.toastTimer);state.toastTimer=setTimeout(()=>el.classList.remove('show'),2800)}
@@ -89,8 +89,9 @@
   }
   function showDetail(m){if(!m)return;$('#detailContent').innerHTML='<div class="detail-meta">From: '+esc(m.from)+'<br>To: '+esc(m.to)+'<br>Date: '+esc(m.date)+'</div><h3>'+esc(m.subject)+'</h3><p>'+esc(m.body)+'</p>';const modal=$('#detailModal');modal.style.display='flex';requestAnimationFrame(()=>modal.classList.add('open'))}
   function closeDetail(){const modal=$('#detailModal');modal.classList.remove('open');setTimeout(()=>modal.style.display='none',220)}
-  function saveEndpoint(){state.endpoint=$('#apiEndpoint').value.trim();localStorage.setItem(KEY.endpoint,state.endpoint);$('#endpointFeedback').textContent=state.endpoint?'Endpoint saved in this browser. Connection has not been tested.':'No endpoint configured.';renderStats();toast('Endpoint setting saved')}
+  function saveEndpoint(){state.endpoint=$('#apiEndpoint').value.trim();localStorage.setItem(KEY.endpoint,state.endpoint);window.dispatchEvent(new CustomEvent('kafi:workspace-change'));$('#endpointFeedback').textContent=state.endpoint?'Endpoint saved to your account. Connection has not been tested.':'No endpoint configured.';renderStats();toast('Endpoint setting saved')}
   function clearData(){if(!confirm('Clear local domains, drafts, sent history and endpoint settings from this browser?'))return;Object.values(KEY).forEach(k=>localStorage.removeItem(k));state.domains=structuredClone(defaultDomains);state.drafts=[];state.sent=[];state.endpoint='';$('#apiEndpoint').value='';$('#endpointFeedback').textContent='No endpoint configured.';persist();render();toast('Local workspace data cleared')}
+  window.addEventListener('kafi:workspace-loaded',()=>{state.domains=read(KEY.domains,defaultDomains);state.drafts=read(KEY.drafts,[]);state.sent=read(KEY.sent,[]);state.endpoint=localStorage.getItem(KEY.endpoint)||'';$('#apiEndpoint').value=state.endpoint;render();});
   function init(){
     $('#apiEndpoint').value=state.endpoint;$('#endpointFeedback').textContent=state.endpoint?'Endpoint saved in this browser.':'No endpoint configured.';
     $$('.nav-item[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
