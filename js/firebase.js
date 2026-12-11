@@ -76,7 +76,8 @@ export async function loadWorkspace(uid) {
 async function replaceCollection(uid, name, records) {
   const target = userCollection(uid, name);
   const existing = await getDocs(target);
-  const nextIds = new Set(records.map(item => String(item.id)));
+  const getId = item => String(item.id || (name === "domains" ? item.domain : ""));
+  const nextIds = new Set(records.map(getId).filter(Boolean));
   let batch = writeBatch(db);
   let operations = 0;
 
@@ -87,9 +88,11 @@ async function replaceCollection(uid, name, records) {
     }
   }
   for (const record of records) {
-    if (!record.id) continue;
-    const { id, ...data } = record;
-    batch.set(doc(target, String(id)), data);
+    const id = getId(record);
+    if (!id) continue;
+    const data = { ...record };
+    delete data.id;
+    batch.set(doc(target, id), data);
     operations++;
     if (operations >= 400) {
       await batch.commit();
