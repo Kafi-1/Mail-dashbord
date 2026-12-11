@@ -1,95 +1,109 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KAFI MAIL</title>
-<style>
-:root{--bg:#f6f8fc;--surface:#fff;--ink:#202124;--muted:#5f6368;--line:#e6e8ee;--blue:#0b57d0;--blue-soft:#d3e3fd;--green:#137333;--shadow:0 8px 28px #20212418}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Arial,Helvetica,sans-serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
-.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr;grid-template-rows:64px 1fr}
-.top{grid-column:1/3;display:flex;align-items:center;gap:18px;padding:0 22px;background:#f6f8fc;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.brand{font-size:21px;font-weight:700;letter-spacing:-.7px;min-width:205px}.brand b{color:var(--blue)}
-.search{height:44px;max-width:720px;flex:1;background:#eaf0fb;border-radius:24px;display:flex;align-items:center;padding:0 18px;gap:10px}.search input{background:transparent;border:0;outline:0;width:100%;font-size:15px}
-.topright{margin-left:auto;display:flex;align-items:center;gap:14px;color:var(--muted)}.avatar{width:34px;height:34px;border-radius:50%;background:#d3e3fd;color:#174ea6;display:grid;place-items:center;font-weight:bold}
-.side{padding:18px 12px;background:var(--bg)}.compose{background:#c2e7ff;border-radius:16px;padding:15px 22px;box-shadow:0 1px 2px #0001;font-weight:600;margin:0 0 20px 8px}
-.nav{display:flex;align-items:center;gap:16px;padding:11px 18px;border-radius:0 22px 22px 0;color:#3c4043;margin:2px 0}.nav.active{background:#d3e3fd;font-weight:700;color:#001d35}.nav .ico{width:20px;text-align:center;font-size:17px}.side-label{font-size:11px;color:var(--muted);padding:18px 18px 7px;text-transform:uppercase;letter-spacing:.7px}
-.main{padding:18px 22px 30px;min-width:0}.toolbar{display:flex;align-items:center;gap:12px;padding:0 8px 15px;border-bottom:1px solid var(--line);color:var(--muted)}.toolbtn{background:transparent;color:inherit;padding:8px 10px;border-radius:8px}.toolbtn:hover{background:#e9edf5}.heading{font-size:22px;font-weight:400;margin:18px 8px 4px}.sub{color:var(--muted);margin:0 8px 18px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.rowmail{display:grid;grid-template-columns:34px minmax(130px,190px) minmax(0,1fr) 100px;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid #f0f1f4;cursor:pointer}.rowmail:hover{box-shadow:inset 0 0 0 1px #d7dce5}.rowmail:last-child{border-bottom:0}.sender{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.subject{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.preview{color:var(--muted)}.date{text-align:right;color:var(--muted);font-size:12px}.empty{padding:54px 20px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
-.cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.domain-card{padding:18px}.domain-card h3{margin:0 0 5px;font-size:16px}.status{font-size:12px;color:var(--green);font-weight:600}.addr{padding:8px 0;border-bottom:1px solid var(--line);color:#3c4043}.addr:last-child{border:0}.primary{background:var(--blue);color:white;border-radius:22px;padding:10px 18px;font-weight:600}.secondary{background:#eef2f9;color:#23406a;border-radius:20px;padding:9px 15px;font-weight:600}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.modalback{position:fixed;inset:0;background:#20212455;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal{width:min(680px,100%);background:white;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}.modalhead{padding:17px 20px;background:#f2f6fc;display:flex;justify-content:space-between;font-weight:600}.form{padding:18px 20px}.field{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}.field label{width:62px;color:var(--muted)}.field input,.field select{border:0;outline:0;flex:1;min-width:0;background:white}.field textarea{border:0;outline:0;width:100%;min-height:180px;resize:vertical;padding:14px 0}.modalfoot{display:flex;justify-content:space-between;align-items:center;padding:12px 20px 18px}.hint{font-size:12px;color:var(--muted);margin:10px 0}.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#303134;color:white;padding:12px 18px;border-radius:30px;display:none;z-index:30}
-@media(max-width:760px){.app{grid-template-columns:72px 1fr}.top{padding:0 12px;gap:10px}.brand{min-width:0;font-size:18px}.search{height:40px}.topright .userlabel{display:none}.side{padding:14px 6px}.compose{width:54px;height:48px;padding:0;display:grid;place-items:center;margin:0 auto 18px;font-size:0}.compose:after{content:"＋";font-size:24px}.nav{justify-content:center;padding:13px 5px;border-radius:18px}.nav .txt,.side-label{display:none}.main{padding:14px 10px}.rowmail{grid-template-columns:26px minmax(0,1fr) 72px;gap:8px;padding:12px 10px}.rowmail .snippet{grid-column:2/3}.rowmail .date{grid-column:3;grid-row:1/3}.sender{font-size:13px}.subject{font-size:13px}.preview{font-size:12px}.toolbar{gap:2px}.heading{font-size:20px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <meta name="description" content="KAFI MAIL — a clean workspace for managing sender identities and outbound email.">
+  <title>KAFI MAIL — Mail workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<div class="app">
-<header class="top">
-  <div class="brand">✉ <b>KAFI</b> MAIL</div>
-  <div class="search">⌕ <input id="search" placeholder="Search sent mail, recipients, domains"></div>
-  <div class="topright"><span>⚙</span><span class="userlabel">Kafi Mail Admin</span><div class="avatar">K</div></div>
-</header>
-<aside class="side">
-  <button class="compose" onclick="openCompose()">✎ Compose</button>
-  <div class="nav active" data-page="sent" onclick="showPage('sent')"><span class="ico">➤</span><span class="txt">Sent</span></div>
-  <div class="nav" data-page="drafts" onclick="showPage('drafts')"><span class="ico">▤</span><span class="txt">Drafts</span></div>
-  <div class="nav" data-page="domains" onclick="showPage('domains')"><span class="ico">▣</span><span class="txt">Domains</span></div>
-  <div class="nav" data-page="senders" onclick="showPage('senders')"><span class="ico">＠</span><span class="txt">Senders</span></div>
-  <div class="side-label">Manage</div>
-  <div class="nav" data-page="settings" onclick="showPage('settings')"><span class="ico">⚙</span><span class="txt">Settings</span></div>
-</aside>
-<main class="main">
-  <div class="toolbar"><button class="toolbtn" onclick="location.reload()" title="Refresh">↻</button><button class="toolbtn" onclick="toast('Select a message to use this action')">▢</button><span style="margin-left:auto">KAFI MAIL · Multi-domain</span></div>
-  <section id="sentPage">
-    <h1 class="heading">Sent</h1><p class="sub">Messages sent from your verified domain identities.</p>
-    <div class="panel" id="sentList"><div class="empty"><strong>No sent emails yet</strong>Emails sent from this dashboard will appear here.</div></div>
-  </section>
-  <section id="draftsPage" class="hidden"><h1 class="heading">Drafts</h1><p class="sub">Drafts are kept in this browser in this starter build.</p><div class="panel"><div class="empty"><strong>No drafts</strong>Your unfinished messages will appear here.</div></div></section>
-  <section id="domainsPage" class="hidden">
-    <h1 class="heading">Domains</h1><p class="sub">Add domains and manage their sender identities.</p>
-    <div class="actions"><button class="primary" onclick="addDomain()">＋ Add domain</button></div>
-    <div class="cardgrid" id="domainList"></div>
-    <p class="hint">Domain verification and DNS checks are not connected yet. Add a domain here to save it locally as a setup record.</p>
-  </section>
-  <section id="sendersPage" class="hidden"><h1 class="heading">Senders</h1><p class="sub">Choose the From address for new messages and replies.</p><div class="panel" id="senderList"></div></section>
-  <section id="settingsPage" class="hidden"><h1 class="heading">Settings</h1><p class="sub">Dashboard configuration.</p><div class="panel" style="padding:20px"><strong>Sending integration</strong><p class="hint">Connect a secure backend endpoint (Cloudflare Worker) to send real email. Never place your Brevo API key in this HTML file.</p><label>Worker API endpoint</label><div class="field"><input id="endpoint" placeholder="https://your-worker.workers.dev/api/send"></div><button class="secondary" onclick="saveEndpoint()">Save endpoint</button><p class="hint" id="endpointStatus"></p></div></section>
-</main>
+<div class="app-shell">
+  <header class="topbar">
+    <button class="icon-button mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <a class="brand" href="#" aria-label="KAFI MAIL home"><span class="brand-mark">K</span><span>KAFI<span class="brand-light">MAIL</span></span></a>
+    <label class="search-box"><span class="search-icon">⌕</span><input id="globalSearch" type="search" placeholder="Search mail, recipients, senders..." autocomplete="off"><kbd>⌘ K</kbd></label>
+    <div class="top-actions">
+      <button class="icon-button" id="helpButton" aria-label="Help">?</button>
+      <button class="icon-button" id="themeButton" aria-label="Toggle theme">◐</button>
+      <div class="profile-chip"><span class="profile-avatar">K</span><span class="profile-name">Kafi Admin</span><span class="chevron">⌄</span></div>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <button class="compose-button" id="composeButton"><span class="compose-plus">＋</span><span>Compose</span></button>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="inbox"><span class="nav-icon">▣</span><span>Overview</span><span class="nav-count" id="overviewCount">0</span></button>
+      <button class="nav-item" data-view="sent"><span class="nav-icon">↗</span><span>Sent</span></button>
+      <button class="nav-item" data-view="drafts"><span class="nav-icon">▤</span><span>Drafts</span><span class="nav-count" id="draftCount">0</span></button>
+      <button class="nav-item" data-view="scheduled"><span class="nav-icon">◷</span><span>Scheduled</span></button>
+    </nav>
+    <div class="nav-label nav-label-spaced">SENDER MANAGEMENT</div>
+    <nav class="main-nav" aria-label="Sender management">
+      <button class="nav-item" data-view="domains"><span class="nav-icon">◇</span><span>Domains</span></button>
+      <button class="nav-item" data-view="senders"><span class="nav-icon">＠</span><span>Sender addresses</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="plan-card"><div class="plan-top"><span class="plan-dot"></span> MAIL WORKSPACE</div><p>Outbound email control center</p><span class="plan-foot">Secure API connection required</span></div>
+      <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+      <div class="sidebar-footer"><span class="footer-mark">K</span><span>© 2026 KAFI MAIL</span><span class="version">v3.0</span></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <section class="welcome-strip">
+      <div><div class="eyebrow"><span class="live-dot"></span> YOUR MAIL WORKSPACE</div><h1 id="pageTitle">Good day, Kafi.</h1><p id="pageSubtitle">A clear view of your outbound email activity.</p></div>
+      <button class="button button-primary" id="newMessageTop">＋ New message</button>
+    </section>
+
+    <section class="stats-grid" id="overviewStats">
+      <article class="stat-card"><div class="stat-head"><span>Sent messages</span><span class="stat-icon">↗</span></div><strong id="statSent">0</strong><small>From this browser workspace</small></article>
+      <article class="stat-card"><div class="stat-head"><span>Sender identities</span><span class="stat-icon">＠</span></div><strong id="statSenders">2</strong><small>Across configured domains</small></article>
+      <article class="stat-card"><div class="stat-head"><span>Domains</span><span class="stat-icon">◇</span></div><strong id="statDomains">1</strong><small>Verification status tracked locally</small></article>
+      <article class="stat-card stat-card-accent"><div class="stat-head"><span>Connection</span><span class="connection-indicator" id="connectionDot"></span></div><strong class="stat-connection" id="connectionLabel">Not connected</strong><small id="connectionHint">Add your Worker API endpoint in Settings</small></article>
+    </section>
+
+    <section class="content-panel" id="messagePanel">
+      <div class="panel-heading"><div><h2 id="listTitle">Recent activity</h2><p id="listSubtitle">Your outbound messages will appear here.</p></div><div class="panel-tools"><button class="icon-button small" id="refreshButton" aria-label="Refresh">↻</button><button class="filter-button" id="filterButton">All messages⌄</button></div></div>
+      <div class="table-head"><span>RECIPIENT / SENDER</span><span>SUBJECT</span><span>DATE</span><span>STATUS</span></div>
+      <div id="messageList" class="message-list"><div class="empty-state"><div class="empty-illustration">✉</div><h3>Your workspace is ready</h3><p>When you send an email, its activity will show up here.</p><button class="button button-soft" id="emptyCompose">Compose your first email</button></div></div>
+    </section>
+
+    <section class="content-panel hidden" id="domainsPanel">
+      <div class="panel-heading"><div><h2>Sending domains</h2><p>Organize the domains you use for outbound mail.</p></div><button class="button button-primary" id="addDomainButton">＋ Add domain</button></div>
+      <div id="domainList" class="domain-grid"></div>
+      <div class="notice"><span>ⓘ</span><p>Adding a domain here only saves a local workspace record. DNS verification and provider-side sender authentication must be completed separately.</p></div>
+    </section>
+
+    <section class="content-panel hidden" id="sendersPanel">
+      <div class="panel-heading"><div><h2>Sender addresses</h2><p>Addresses available in the From field when composing a message.</p></div><button class="button button-primary" id="addSenderButton">＋ Add sender</button></div>
+      <div id="senderList" class="sender-list"></div>
+    </section>
+
+    <section class="content-panel hidden" id="settingsPanel">
+      <div class="panel-heading"><div><h2>Workspace settings</h2><p>Connect your secure email delivery service.</p></div></div>
+      <div class="settings-content">
+        <div class="settings-section"><div><h3>Delivery API</h3><p>Use your Cloudflare Worker endpoint. Keep provider credentials on the server; never put a Brevo API key in browser code.</p></div><div class="settings-form"><label for="apiEndpoint">Worker API endpoint</label><input id="apiEndpoint" type="url" placeholder="https://your-worker.workers.dev/api/send"><div class="settings-actions"><button class="button button-primary" id="saveEndpoint">Save endpoint</button><button class="button button-soft" id="testEndpoint">Test connection</button></div><p class="form-feedback" id="endpointFeedback">No endpoint configured.</p></div></div>
+        <div class="settings-section"><div><h3>Local workspace data</h3><p>Domains, drafts and activity records are stored in this browser only in this version.</p></div><button class="button button-danger-outline" id="clearLocalData">Clear local data</button></div>
+      </div>
+    </section>
+    <footer class="main-footer"><span>Made for focused communication.</span><span>KAFI MAIL <i>•</i> OUTBOUND WORKSPACE</span></footer>
+  </main>
 </div>
-<div class="modalback" id="composeBack">
-  <div class="modal">
-    <div class="modalhead"><span id="modalTitle">New message</span><button class="toolbtn" onclick="closeCompose()">✕</button></div>
-    <form id="composeForm" class="form">
-      <div class="field"><label>From</label><select id="from"></select></div>
-      <div class="field"><label>To</label><input id="to" type="email" required placeholder="recipient@example.com"></div>
-      <div class="field"><label>Subject</label><input id="subject" required placeholder="Subject"></div>
-      <textarea id="body" required placeholder="Write your message..."></textarea>
-      <p class="hint">This starter dashboard saves a local sent-history preview only. Real sending activates after the secure Worker API is connected.</p>
-      <div class="modalfoot"><button type="button" class="secondary" onclick="closeCompose()">Cancel</button><button class="primary" type="submit">Send email →</button></div>
+
+<div class="modal-backdrop" id="composeModal" aria-hidden="true">
+  <section class="compose-window" role="dialog" aria-modal="true" aria-labelledby="composeTitle">
+    <header class="compose-header"><div><span class="compose-header-mark">✉</span><strong id="composeTitle">New message</strong></div><button class="icon-button" data-close-compose aria-label="Close">×</button></header>
+    <form id="composeForm">
+      <div class="compose-fields">
+        <label class="compose-field"><span>From</span><select id="fromAddress" required></select></label>
+        <label class="compose-field"><span>To</span><input id="toAddress" type="email" required placeholder="name@example.com"></label>
+        <label class="compose-field"><span>Subject</span><input id="mailSubject" required maxlength="180" placeholder="Add a subject"></label>
+        <label class="compose-body"><textarea id="mailBody" required placeholder="Write your message..."></textarea></label>
+      </div>
+      <div class="compose-note"><span>ⓘ</span> Sending uses your configured Worker endpoint. No incoming mail is stored in this dashboard.</div>
+      <footer class="compose-footer"><button type="button" class="button button-soft" id="saveDraft">Save draft</button><div><span id="sendFeedback" class="send-feedback"></span><button type="submit" class="button button-primary send-button">Send message <span>↗</span></button></div></footer>
     </form>
-  </div>
+  </section>
 </div>
-<div class="toast" id="toast"></div>
-<script>
-const defaults=[{domain:'kafi.dev.bd',addresses:['me@kafi.dev.bd','reply@kafi.dev.bd','send@kafi.dev.bd']}];
-let domains=JSON.parse(localStorage.getItem('kafi_domains')||'null')||defaults;
-let sent=JSON.parse(localStorage.getItem('kafi_sent')||'[]');
-let endpoint=localStorage.getItem('kafi_endpoint')||'';
-let currentPage='sent';
-function save(){localStorage.setItem('kafi_domains',JSON.stringify(domains));localStorage.setItem('kafi_sent',JSON.stringify(sent))}
-function allSenders(){return domains.flatMap(d=>d.addresses.filter(a=>a.startsWith('send@')||a.startsWith('reply@')))}
-function showPage(p){currentPage=p;['sent','drafts','domains','senders','settings'].forEach(x=>document.getElementById(x+'Page').classList.toggle('hidden',x!==p));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===p));if(p==='domains')renderDomains();if(p==='senders')renderSenders();if(p==='sent')renderSent()}
-function renderDomains(){let el=document.getElementById('domainList');el.innerHTML=domains.map((d,i)=>`<div class="panel domain-card"><h3>${esc(d.domain)}</h3><div class="status">● Added · verification pending</div><div style="margin-top:12px">${d.addresses.map(a=>`<div class="addr">${esc(a)}</div>`).join('')}</div><div class="actions"><button class="secondary" onclick="addAddress(${i})">＋ Add address</button><button class="toolbtn" onclick="removeDomain(${i})">Remove</button></div></div>`).join('')||'<div class="panel empty">No domains added.</div>'}
-function renderSenders(){let el=document.getElementById('senderList');el.innerHTML=allSenders().map(a=>`<div class="rowmail"><span>＠</span><span class="sender">${esc(a)}</span><span class="preview">Available as a From identity (local setup only)</span></div>`).join('')||'<div class="empty">Add a domain and sender address first.</div>'}
-function renderSent(q=''){let el=document.getElementById('sentList');let rows=sent.filter(m=>(m.to+m.subject+m.from).toLowerCase().includes(q.toLowerCase()));el.innerHTML=rows.length?rows.slice().reverse().map(m=>`<div class="rowmail"><span>➤</span><span class="sender">${esc(m.to)}</span><span class="snippet"><span class="subject">${esc(m.subject)}</span> <span class="preview">— ${esc(m.body.slice(0,90))}</span></span><span class="date">${esc(m.date)}</span></div>`).join(''):'<div class="empty"><strong>No sent emails yet</strong>Emails sent from this dashboard will appear here.</div>'}
-function addDomain(){let d=prompt('Enter domain name (example: example.com)');if(!d)return;d=d.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/.*$/,'');if(!/^(?=.{3,253}$)[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(d)){toast('Enter a valid domain name');return}if(domains.some(x=>x.domain===d)){toast('Domain already exists');return}domains.push({domain:d,addresses:['reply@'+d,'send@'+d]});save();renderDomains();toast('Domain added locally')}
-function addAddress(i){let name=prompt('Email name (example: support)');if(!name)return;name=name.trim().toLowerCase().replace(/^@+|@.*$/g,'');if(!/^[a-z0-9._+-]+$/.test(name)){toast('Invalid email name');return}let a=name+'@'+domains[i].domain;if(domains[i].addresses.includes(a)){toast('Address already exists');return}domains[i].addresses.push(a);save();renderDomains();toast('Address added')}
-function removeDomain(i){if(!confirm('Remove '+domains[i].domain+' from this browser dashboard?'))return;domains.splice(i,1);save();renderDomains()}
-function openCompose(){let sel=document.getElementById('from');let choices=allSenders();sel.innerHTML=choices.map(a=>`<option>${esc(a)}</option>`).join('');if(!choices.length){toast('Add a domain and sender address first');showPage('domains');return}document.getElementById('composeBack').style.display='flex'}
-function closeCompose(){document.getElementById('composeBack').style.display='none'}
-document.getElementById('composeForm').addEventListener('submit',e=>{e.preventDefault();let m={from:document.getElementById('from').value,to:document.getElementById('to').value,subject:document.getElementById('subject').value,body:document.getElementById('body').value,date:new Date().toLocaleString()};if(!endpoint){toast('Sending is not connected yet. Configure Worker endpoint in Settings.');return}toast('Worker endpoint saved, but sending API contract is not configured yet.');});
-function saveEndpoint(){endpoint=document.getElementById('endpoint').value.trim();localStorage.setItem('kafi_endpoint',endpoint);document.getElementById('endpointStatus').textContent=endpoint?'Endpoint saved in this browser.':'No endpoint configured.';toast('Endpoint setting saved')}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(()=>el.style.display='none',2800)}
-document.getElementById('search').addEventListener('input',e=>{if(currentPage!=='sent')showPage('sent');renderSent(e.target.value)});
-document.getElementById('endpoint').value=endpoint;renderSent();
-</script>
-</body></html>
+
+<div class="modal-backdrop" id="detailModal" aria-hidden="true"><section class="detail-window" role="dialog" aria-modal="true"><header class="compose-header"><strong>Message details</strong><button class="icon-button" data-close-detail>×</button></header><div id="detailContent" class="detail-content"></div></section></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/app.js" defer></script>
+</body>
+</html>
