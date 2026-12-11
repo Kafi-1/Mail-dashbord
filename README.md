@@ -65,3 +65,27 @@ Keep all email-provider credentials in Cloudflare Worker secrets. Configure CORS
 ## License
 
 Add the license appropriate to your project before redistributing.
+
+
+## Firebase multi-user setup
+
+This dashboard now includes a Firebase Authentication and Cloud Firestore foundation.
+
+1. Create a Firebase project and register a **Web App**.
+2. Enable **Authentication → Sign-in method → Google** and **Email/Password**.
+3. Copy the Web App config into `js/firebase-config.js`. The config is public client configuration; never put service-account credentials or Brevo API keys here.
+4. Create a **Cloud Firestore** database.
+5. Publish the rules from `firestore.rules` in Firebase Console → Firestore Database → Rules.
+6. Add your dashboard domain to Firebase Authentication → Settings → Authorized domains.
+7. Reload the dashboard and create an account or sign in.
+
+### Data isolation
+
+Workspace records are stored under `users/{uid}` in separate `domains`, `drafts`, and `sent` collections, with the Worker endpoint under `settings/workspace`. Firestore rules restrict every read and write to the authenticated user's own UID.
+
+### Important
+
+- Firebase Web App config is not a secret. Firestore Security Rules are the actual access boundary.
+- Do not use Firebase Admin/service-account credentials in the browser.
+- The current email send Worker must be configured separately. Its sender allowlist and CORS origin should be restricted before public multi-user use.
+- This is the initial account and cloud-sync integration; it still needs a live Firebase project configuration and end-to-end testing before production use.
